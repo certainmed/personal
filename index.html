@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Places</title>
+
+    <!-- Google Fonts: Quicksand (Headings) & Nunito (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- RemixIcon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <h1>My Little Scrapbook</h1>
+                <p>A collection of my favorite spots</p>
+            </div>
+
+            <div class="controls-area">
+                <div class="search-wrapper">
+                    <i class="ri-search-line search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search for a place...">
+                </div>
+                <button id="add-btn" class="btn-primary">
+                    <i class="ri-add-circle-fill"></i> Add Place
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Categories Filter (Optional Visual Touch) -->
+            <div class="category-tags">
+                <button class="filter-tag active" data-category="All">All</button>
+                <button class="filter-tag" data-category="Cafe">Cafés</button>
+                <button class="filter-tag" data-category="Shop">Shops</button>
+                <button class="filter-tag" data-category="Park">Parks</button>
+                <button class="filter-tag" data-category="Restaurant">Eats</button>
+            </div>
+
+            <div id="places-grid" class="grid-container">
+                <!-- Cards will be injected here by JS -->
+            </div>
+
+            <div id="empty-state" class="hidden">
+                <i class="ri-map-2-line"></i>
+                <p>No places found! Why not add one?</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit -->
+    <div id="place-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="close-modal"><i class="ri-close-circle-line"></i></button>
+            <h2 id="modal-title">Add New Place</h2>
+
+            <form id="place-form">
+                <input type="hidden" id="place-id">
+
+                <div class="form-group">
+                    <label for="place-name">Place Name</label>
+                    <input type="text" id="place-name" placeholder="e.g. The Cozy Corner" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="place-category">Category</label>
+                        <select id="place-category">
+                            <option value="Cafe">Café</option>
+                            <option value="Shop">Shop</option>
+                            <option value="Park">Park</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group half">
+                        <label for="place-budget">Budget</label>
+                        <select id="place-budget">
+                            <option value="Free">Free</option>
+                            <option value="$">$</option>
+                            <option value="$$">$$</option>
+                            <option value="$$$">$$$</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="place-address">Address</label>
+                    <div class="input-with-icon">
+                        <i class="ri-map-pin-line"></i>
+                        <input type="text" id="place-address" placeholder="123 Pastel Lane">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="place-hours">Hours</label>
+                    <div class="input-with-icon">
+                        <i class="ri-time-line"></i>
+                        <input type="text" id="place-hours" placeholder="e.g. Mon-Fri: 9-5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="place-rating">Rating</label>
+                    <div class="rating-input">
+                        <input type="range" id="place-rating" min="1" max="5" step="1" value="5">
+                        <span id="rating-display">5 Stars</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="place-notes">My Notes</label>
+                    <textarea id="place-notes" rows="4" placeholder="What did you love about this place?"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Place</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content small-modal">
+            <h3>Delete Place?</h3>
+            <p>Are you sure you want to remove this place from your scrapbook?</p>
+            <div class="form-actions">
+                <button class="btn-cancel" id="cancel-delete">Cancel</button>
+                <button class="btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
